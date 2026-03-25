@@ -1,6 +1,7 @@
 "use client";
 import { useState, useRef, useEffect } from 'react';
 import axiosInstance from '@/lib/axios';
+import { toast } from 'sonner';
 
 const AddTaskModal = ({ isOpen, onClose, onTaskAdded, taskToEdit = null }) => {
   const [formData, setFormData] = useState({
@@ -140,7 +141,7 @@ const AddTaskModal = ({ isOpen, onClose, onTaskAdded, taskToEdit = null }) => {
       onClose();
     } catch (error) {
       console.error('Error deleting task:', error);
-      alert(error.response?.data?.message || 'Failed to delete task. Please try again.');
+      toast.error(error.response?.data?.message || 'Failed to delete task. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -151,27 +152,27 @@ const AddTaskModal = ({ isOpen, onClose, onTaskAdded, taskToEdit = null }) => {
 
     // Validation
     if (!formData.title.trim()) {
-      alert('Please add a task title');
+      toast.error('Please add a task title');
       return;
     }
 
     if (formData.title.length > 100) {
-      alert('Title cannot be more than 100 characters');
+      toast.error('Title cannot be more than 100 characters');
       return;
     }
 
     if (!formData.description.trim()) {
-      alert('Please add a description');
+      toast.error('Please add a description');
       return;
     }
 
     if (formData.description.length > 500) {
-      alert('Description cannot be more than 500 characters');
+      toast.error('Description cannot be more than 500 characters');
       return;
     }
 
     if (!formData.dueDate) {
-      alert('Please add a due date');
+      toast.error('Please add a due date');
       return;
     }
 
@@ -230,12 +231,13 @@ const AddTaskModal = ({ isOpen, onClose, onTaskAdded, taskToEdit = null }) => {
           onTaskAdded(taskData);
         }
 
+        toast.success(`Task ${isEditMode ? 'updated' : 'created'} successfully!`);
         // Close modal
         onClose();
       }
     } catch (error) {
       console.error('Error saving task:', error);
-      alert(error.response?.data?.message || `Failed to ${isEditMode ? 'update' : 'create'} task. Please try again.`);
+      toast.error(error.response?.data?.message || `Failed to ${isEditMode ? 'update' : 'create'} task. Please try again.`);
     } finally {
       setLoading(false);
     }

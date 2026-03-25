@@ -2,6 +2,7 @@
 import { useParams, useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 import axiosInstance from '@/lib/axios';
+import { toast } from 'sonner';
 import Image from 'next/image';
 import TaskModel from '@/components/TaskModel';
 
@@ -36,10 +37,11 @@ const TaskDetail = () => {
     try {
       await axiosInstance.delete(`/tasks/${params.id}`);
       setShowDeleteConfirm(false);
+      toast.success('Task deleted successfully!');
       router.push('/tasks');
     } catch (err) {
       console.error("Error deleting task:", err);
-      alert("Failed to delete task. Please try again.");
+      toast.error("Failed to delete task. Please try again.");
     } finally {
       setIsDeleting(false);
     }
