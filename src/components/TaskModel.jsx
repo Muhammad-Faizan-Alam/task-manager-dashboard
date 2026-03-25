@@ -133,7 +133,7 @@ const AddTaskModal = ({ isOpen, onClose, onTaskAdded, taskToEdit = null }) => {
 
       // Notify parent about deletion
       if (onTaskAdded) {
-        onTaskAdded({ deleted: true });
+        onTaskAdded({ deleted: true, _id: taskToEdit._id });
       }
 
       // Close modal
@@ -224,9 +224,10 @@ const AddTaskModal = ({ isOpen, onClose, onTaskAdded, taskToEdit = null }) => {
         setSelectedImage(null);
         setImagePreview(null);
 
-        // Notify parent
+        // Notify parent with the task data from response
         if (onTaskAdded) {
-          onTaskAdded(response.data);
+          const taskData = response.data.data || response.data;
+          onTaskAdded(taskData);
         }
 
         // Close modal

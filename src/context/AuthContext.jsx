@@ -54,7 +54,7 @@ export const AuthProvider = ({ children }) => {
       setUser(user);
 
       toast.success('Login successful!');
-      router.push('/dashboard');
+      router.push('/tasks');
     } catch (error) {
       toast.error(error.response?.data?.error || 'Login failed');
       throw error;
@@ -71,7 +71,7 @@ export const AuthProvider = ({ children }) => {
       setUser(user);
 
       toast.success('Registration successful!');
-      router.push('/dashboard');
+      router.push('/tasks');
     } catch (error) {
       toast.error(error.response?.data?.error || 'Registration failed');
       throw error;

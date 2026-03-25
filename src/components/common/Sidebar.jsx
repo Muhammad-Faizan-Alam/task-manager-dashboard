@@ -222,6 +222,7 @@
 //   );
 // }
 
+'use client';
 
 import { useAuth } from '@/context/AuthContext';
 import { LayoutDashboard, AlertCircle, CheckSquare, List, Settings, HelpCircle, LogOut } from 'lucide-react';
@@ -238,9 +239,9 @@ const Sidebar = () => {
   ];
 
   return (
-    <div className="w-[20%] bg-[#FF6767] h-[85vh] rounded-r-2xl flex flex-col text-white p-6 relative">
-      <div className="flex flex-col items-center mb-10">
-        <div className="w-20 h-20 rounded-full border-4 border-white/20 overflow-hidden mb-3 relative -top-15 bg-black/10">
+    <div className="bg-[#FF6767] h-[85vh] rounded-r-2xl flex flex-col text-white p-6 relative">
+      <div className="flex flex-col items-center relative -top-15">
+        <div className="w-20 h-20 rounded-full border-4 border-white/20 overflow-hidden mb-3 bg-black/10">
           <img src="/profile-pic.png" alt="User" className="w-full h-full object-cover" />
         </div>
         <h3 className="font-semibold text-lg leading-tight">{user.firstName} {user.lastName}</h3>
