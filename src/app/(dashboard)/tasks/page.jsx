@@ -171,16 +171,16 @@ export default function Dashboard() {
 
   return (
     <>
-      <div className="flex bg-[#F3F7F9] w-full p-8 rounded-3xl">
-        <div className="bg-white rounded-3xl shadow-sm border border-gray-100 p-8 w-full">
+      <div className="flex bg-[#F3F7F9] w-full p-4 md:p-8 rounded-none md:rounded-3xl min-h-screen">
+        <div className="bg-white rounded-2xl md:rounded-3xl shadow-sm border border-gray-100 p-4 md:p-8 w-full">
           {/* Header */}
-          <div className='flex items-center justify-between mb-6'>
-            <h2 className="text-xl font-bold text-gray-800 border-b-2 border-[#FF6767] inline-block pb-1">
+          <div className='flex flex-col sm:flex-row items-start sm:items-center justify-between mb-4 md:mb-6 gap-3'>
+            <h2 className="text-lg md:text-xl font-bold text-gray-800 border-b-2 border-[#FF6767] inline-block pb-1">
               My Tasks
             </h2>
             <button
               onClick={() => setIsModalOpen(true)}
-              className="px-4 py-2 bg-[#FF6767] text-white rounded-md hover:bg-[#ff5555] transition-colors duration-200 flex items-center gap-2"
+              className="w-full sm:w-auto px-3 md:px-4 py-2 bg-[#FF6767] text-white rounded-md hover:bg-[#ff5555] transition-colors duration-200 flex items-center justify-center gap-2 text-sm md:text-base"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -190,7 +190,7 @@ export default function Dashboard() {
           </div>
 
           {/* Search Bar */}
-          <div className="mb-6">
+          <div className="mb-4 md:mb-6">
             <div className="relative">
               <svg className="absolute left-4 top-3 h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -206,7 +206,7 @@ export default function Dashboard() {
           </div>
 
           {/* Filters */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+          <div className="mb-4 md:mb-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 md:gap-4">
             {/* Status Filter */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -215,7 +215,7 @@ export default function Dashboard() {
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#FF6767] focus:border-transparent outline-none transition"
+                className="w-full px-3 md:px-4 py-2 text-sm md:text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#FF6767] focus:border-transparent outline-none transition"
               >
                 <option value="">All Status</option>
                 <option value="Pending">Pending</option>
@@ -232,7 +232,7 @@ export default function Dashboard() {
               <select
                 value={priorityFilter}
                 onChange={(e) => setPriorityFilter(e.target.value)}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#FF6767] focus:border-transparent outline-none transition"
+                className="w-full px-3 md:px-4 py-2 text-sm md:text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#FF6767] focus:border-transparent outline-none transition"
               >
                 <option value="">All Priority</option>
                 <option value="Low">Low</option>
@@ -249,7 +249,7 @@ export default function Dashboard() {
               <select
                 value={sortByDueDate}
                 onChange={(e) => setSortByDueDate(e.target.value)}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#FF6767] focus:border-transparent outline-none transition"
+                className="w-full px-3 md:px-4 py-2 text-sm md:text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#FF6767] focus:border-transparent outline-none transition"
               >
                 <option value="">Default (By Position)</option>
                 <option value="asc">Earliest First</option>
@@ -292,7 +292,7 @@ export default function Dashboard() {
           </div>
 
           {/* Pagination */}
-          <div className="mt-8 flex items-center justify-center gap-4">
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4">
             <button
               onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
               disabled={currentPage === 1}

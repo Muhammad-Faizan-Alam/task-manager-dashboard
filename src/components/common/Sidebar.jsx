@@ -227,8 +227,14 @@
 import { useAuth } from '@/context/AuthContext';
 import { LayoutDashboard, AlertCircle, CheckSquare, List, Settings, HelpCircle, LogOut } from 'lucide-react';
 
-const Sidebar = () => {
+const Sidebar = ({ handleClose, isMobile = false }) => {
   const { user, logout } = useAuth();
+
+  const handleLogout = () => {
+    handleClose?.();
+    logout();
+  };
+
   const menuItems = [
     { icon: <LayoutDashboard size={20} />, label: 'Dashboard' },
     { icon: <AlertCircle size={20} />, label: 'Vital Task' },
@@ -238,21 +244,64 @@ const Sidebar = () => {
     { icon: <HelpCircle size={20} />, label: 'Help' },
   ];
 
-  return (
-    <div className="bg-[#FF6767] h-[85vh] rounded-r-2xl flex flex-col text-white p-6 relative">
-      <div className="flex flex-col items-center relative -top-15">
-        <div className="w-20 h-20 rounded-full border-4 border-white/20 overflow-hidden mb-3 bg-black/10">
-          <img src="/profile-pic.png" alt="User" className="w-full h-full object-cover" />
+  // Mobile menu style
+  if (isMobile) {
+    return (
+      <div className="flex flex-col h-full bg-white rounded-r-2xl">
+        <div className="flex flex-col items-center p-4 border-b border-gray-200">
+          <div className="w-16 h-16 rounded-full border-4 border-[#FF6767]/20 overflow-hidden mb-2 bg-[#FF6767]/10 flex items-center justify-center">
+            <span className="text-xl font-bold text-[#FF6767]">{user.firstName?.[0]?.toUpperCase() ?? 'U'}</span>
+          </div>
+          <h3 className="font-semibold text-gray-800">{user.firstName}</h3>
+          <p className="text-xs text-gray-600">{user.email}</p>
         </div>
-        <h3 className="font-semibold text-lg leading-tight">{user.firstName} {user.lastName}</h3>
-        <p className="text-xs opacity-80">{user.email}</p>
+
+        <nav className="flex-1 p-4 space-y-2 overflow-y-auto">
+          {menuItems.map((item) => (
+            <div
+              key={item.label}
+              onClick={handleClose}
+              className={`flex items-center space-x-3 p-3 rounded-xl cursor-pointer transition-all ${
+                item.active
+                  ? 'bg-[#FF6767]/10 text-[#FF6767] border-l-4 border-[#FF6767]'
+                  : 'text-gray-700 hover:bg-gray-100'
+              }`}
+            >
+              {item.icon}
+              <span className="font-medium text-sm">{item.label}</span>
+            </div>
+          ))}
+        </nav>
+
+        <div className="p-4 border-t border-gray-200">
+          <button
+            onClick={handleLogout}
+            className="w-full flex items-center space-x-3 p-3 text-[#FF6767] hover:bg-[#FF6767]/10 rounded-xl transition cursor-pointer"
+          >
+            <LogOut size={20} />
+            <span className="font-medium text-sm">Logout</span>
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // Desktop sidebar style
+  return (
+    <div className="bg-[#FF6767] h-full rounded-r-2xl flex flex-col text-white p-6">
+      <div className="flex flex-col items-center mb-6">
+        <div className="w-20 h-20 rounded-full border-4 border-white/20 overflow-hidden mb-3 bg-black/10 flex items-center justify-center">
+          <span className="text-2xl font-bold">{user.firstName?.[0]?.toUpperCase() ?? 'U'}</span>
+        </div>
+        <h3 className="font-semibold text-lg leading-tight text-center">{user.firstName} {user.lastName}</h3>
+        <p className="text-xs opacity-80 text-center">{user.email}</p>
       </div>
 
       <nav className="flex-1 space-y-2">
         {menuItems.map((item) => (
           <div
             key={item.label}
-            className={`flex items-center space-x-4 p-3 rounded-xl cursor-pointer transition-all ${
+            className={`flex items-center lg:space-x-4 space-x-2 lg:p-3 md:p-1.5 rounded-xl cursor-pointer transition-all ${
               item.active ? 'bg-white text-[#FF6767] shadow-lg' : 'hover:bg-white/10'
             }`}
           >
@@ -262,10 +311,13 @@ const Sidebar = () => {
         ))}
       </nav>
 
-      <div className="flex items-center space-x-4 p-3 cursor-pointer hover:bg-white/10 rounded-xl mt-auto" onClick={logout}>
+      <button
+        onClick={handleLogout}
+        className="flex items-center space-x-4 p-3 cursor-pointer hover:bg-white/10 rounded-xl mt-auto w-full"
+      >
         <LogOut size={20} />
         <span className="font-medium text-sm">Logout</span>
-      </div>
+      </button>
     </div>
   );
 };
